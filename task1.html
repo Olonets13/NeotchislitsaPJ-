@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Галерея Рецептів</title>
+    <link rel="stylesheet" href="task1.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Мої улюблені рецепти</h1>
+
+        <input type="radio" name="slider" id="slide1" checked>
+        <input type="radio" name="slider" id="slide2">
+
+        <div class="controls">
+            <label for="slide1" class="arrow left"></label>
+            <label for="slide2" class="arrow right"></label>
+        </div>
+
+        <div class="gallery-viewport">
+            <div class="gallery-track">
+                
+                <div class="slide">
+                    <div class="recipe-card">
+                        <div class="photo-box">
+                            <img src="img.meat1.jpg" alt="Запечене філе стегна">
+                            <div class="description">
+                                <h3>Запечене філе стегна</h3>
+                                    <p>600 г філе стегна «Супер Філео»
+50 мл оливкової олії
+100 мл соєвого соусу
+2 зубчики часнику
+1-2 ч.л.паприки
+чорний перець
+2 гілочки свіжого чебрецю
+</p>
+                            </div>
+                            <a href="#modal1" class="open-modal"></a>
+                        </div>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="photo-box">
+                            <img src="img.meat2.jpg" alt="Голубці по закарпатськи">
+                            <div class="description">
+                                <h3>Голубці по закарпатськи</h3>
+                                <p>1 невелика головка капусти
+1 цибуля
+1 морква
+1 томат
+чорний мелений перець до смаку
+250 г рису
+400 г свинячого фаршу
+2 ст. л. томатної пасти
+300 мл води
+</p>
+                            </div>
+                            <a href="#modal2" class="open-modal"></a>
+                        </div>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="photo-box">
+                            <img src="img.meat3.jpg" alt="Деруни по-селянськи">
+                            <div class="description">
+                                <h3>Деруни по-селянськи</h3>
+                                <p>К5 картоплин
+1 яйце
+1 ст. л. борошна
+1 ст. л. сметани (для картопляної маси)
+200 г свинячого фаршу
+3 ст. л. олії для смаження
+200 г сметани для подачі
+</p>
+                            </div>
+                            <a href="#modal3" class="open-modal"></a>
+                        </div>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="photo-box">
+                            <img src="img.meat4.jpg" alt="Рублені котлети з курячого філе з сиром">
+                            <div class="description">
+                                <h3>Рублені котлети з курячого філе з сиром</h3>
+                                <p>100 г твердого сиру
+500 г курячого філе
+1 яйце
+150 г панірувальних сухарів
+½ ч. л. паприки
+½ ч. л. коріандру
+сіль та перець до смаку
+3 ст. л. олії
+</p>
+                            </div>
+                            <a href="#modal4" class="open-modal"></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slide">
+                    <div class="recipe-card">
+                        <div class="photo-box">
+                            <img src="img.meat5.jpg" alt="Просмажка медіум-рер. Стейк">
+                            <div class="description">
+                                <h3>Просмажка медіум-рер. Стейк</h3>
+                                <p>1 стейк томагавк
+сіль до смаку
+оливкова олія або масло</p>
+                            </div>
+                            <a href="#modal5" class="open-modal"></a>
+                        </div>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="photo-box">
+                             <img src="img.meat6.jpg" alt="Булгур з куркою і овочами">
+                             <div class="description"><h3>булгур з куркою і овочами</h3><p>1 паковання філе стегна «Супер Філео»
+50 г гарбуза без шкірки
+50 г цвітної капусти
+200 г булгуру
+сіль та чорний перець</p></div>
+                             <a href="#modal6" class="open-modal"></a>
+                        </div>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="photo-box">
+                             <img src="img.meat7.jpg" alt="Плов у рукаві">
+                             <div class="description"><h3>Плов у рукаві</h3><p>4 курячих стегна
+1 ч. л. солі
+1 ч. л. копченої паприки
+0,5 ч. л. чорного перцю
+1 ч. л. куркуми
+2 ст. л. олії
+</p></div>
+                             <a href="#modal7" class="open-modal"></a>
+                        </div>
+                    </div>
+                    <div class="recipe-card">
+                        <div class="photo-box">
+                             <img src="img.meat8.jpg" alt="Плов у духовці">
+                             <div class="description"><h3>Плов у духовці</h3><p>700 г яловичина чи іншого м'яса
+400 г рису басматі
+1 л води
+2 морквини
+1 ріпчаста цибулина
+2 головки часнику
+200 г кураги
+2 перці чилі
+150 мл соняшникової олії
+</p></div>
+                             <a href="#modal8" class="open-modal"></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="modal1" class="modal-overlay">
+        <div class="modal-content">
+            <a href="#" class="close-btn">&times;</a>
+            <img src="img.meat1.jpg" alt="Велике фото">
+        </div>
+    </div>
+    
+    <div id="modal2" class="modal-overlay">
+        <div class="modal-content">
+            <a href="#" class="close-btn">&times;</a>
+            <img src="img.meat2.jpg" alt="Велике фото">
+        </div>
+    </div>
+
+    <div id="modal3" class="modal-overlay">
+        <div class="modal-content">
+            <a href="#" class="close-btn">&times;</a>
+            <img src="img.meat3.jpg" alt="Велике фото">
+        </div>
+    </div>
+
+    <div id="modal4" class="modal-overlay">
+        <div class="modal-content">
+            <a href="#" class="close-btn">&times;</a>
+            <img src="img.meat4.jpg" alt="Велике фото">
+        </div>
+    </div>
+
+    <div id="modal5" class="modal-overlay">
+        <div class="modal-content">
+            <a href="#" class="close-btn">&times;</a>
+            <img src="img.meat5.jpg" alt="Велике фото">
+        </div>
+    </div>
+
+    <div id="modal6" class="modal-overlay">
+        <div class="modal-content">
+            <a href="#" class="close-btn">&times;</a>
+            <img src="img.meat6.jpg" alt="Велике фото">
+        </div>
+    </div>
+
+    <div id="modal7" class="modal-overlay">
+        <div class="modal-content">
+            <a href="#" class="close-btn">&times;</a>
+            <img src="img.meat7.jpg" alt="Велике фото">
+        </div>
+    </div>
+
+    <div id="modal8" class="modal-overlay">
+        <div class="modal-content">
+            <a href="#" class="close-btn">&times;</a>
+            <img src="img.meat8.jpg" alt="Велике фото">
+        </div>
+    </div>
+    
+    </body>
+</html>
