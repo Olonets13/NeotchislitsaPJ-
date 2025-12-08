@@ -1,214 +1,551 @@
 <!DOCTYPE html>
 <html lang="uk">
-<head>
-    <meta charset="UTF-8">
-    <title>Галерея Рецептів</title>
-    <link rel="stylesheet" href="task1.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laboratory work №2</title>
+  </head>
+  <body>
+    <nav>
+      <header>
+        <h1 style="color: rgb(87, 148, 189)">Початок роботи з HTML</h1>
+      </header>
+      <ul>
+        <li><a href="#HTML">Що таке HTML?</a></li>
+        <li>
+          <a href="#Structure">Структура HTML-елементів</a>
+        </li>
+        <li><a href="#Attributes">Атрибути</a></li>
+        <li>
+          <a href="#Structure-of-document"
+            >Структура HTML документа</a
+          >
+        </li>
+        <li>
+          <a href="#Special-characters"
+            >Спеціальні символи HTML (Entity)</a
+          >
+        </li>
+        <li><a href="#HTML-comments">HTML коментарі</a></li>
+      </ul>
+      <p>
+        У цій статті ми охопимо ази HTML, потрібні для початку роботи. Дамо
+        визначення «елементам», «атрибутам», «тегам» та іншим важливиsм
+        поняттям, про які ви, можливо, чули, а також про їхню роль у мові. Ми
+        також покажемо, як влаштовані HTML-елементи, типова HTML-сторінка та
+        пояснимо інші важливі аспекти мови. По ходу справи, щоб ви не
+        нудьгували, ми пограємося зі справжньою HTML-сторінкою!
+      </p>
+    </nav>
+    <article>
+      <h2 style="color: rgb(87, 148, 189)">Що таке HTML?</h2>
+      <section id="HTML">
+        <p>
+          <abbr title="HyperText Markup Language"><strong>HTML</strong></abbr>
+          (HyperText Markup Language – мова гіпертекстової розмітки) не є мовою
+          програмування – це мова розмітки, яка використовується для визначення
+          структури веб-сторінок, які відвідують користувачі. Вони можуть мати
+          складну чи просту структуру, все залежить від задуму та бажання
+          веб-розробника. HTML складається з ряду елементів, які ви
+          використовуєте для того, щоб охопити, обернути або розмітити різні
+          частини вмісту, щоб він мав певний вигляд або спрацьовував певним
+          способом. Вбудовані теги можуть перетворити частину вмісту на
+          гіперпосилання, за якою можна перейти на іншу веб-сторінку, виділити
+          курсивом слова і так далі. Наприклад, розглянемо наступний рядок:
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          My cat is very grumpy
+        </p>
+        <p>
+          Якщо ми хочемо, щоб рядок відобразився в такому ж вигляді, ми можемо
+          визначити його як "параграф (paragraph)", уклавши його в теги елемента
+          "параграф (paragraph)" ( &lt;p&gt;), наприклад:
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;p&gt;My cat is very grumpy&lt;/p&gt;
+        </p>
 
-    <div class="container">
-        <h1>Мої улюблені рецепти</h1>
+        <h3 style="color: rgb(87, 148, 189)">Примітка</h3>
+        <p>
+          Теги HTML нечутливі до регістру, тобто вони можуть бути записані у
+          верхньому або нижньому регістрі. Наприклад, тег
+          <span style="background-color: rgb(224, 224, 224)">&lt;title&gt;</span
+          >може бути записаний як
+          <span style="background-color: rgb(224, 224, 224)"
+            >&lt;title&gt;, &lt;TITLE&gt;, &lt;Title&gt;, &lt;TiTlE&gt;</span
+          >, і т.д., і він буде працювати нормально. Найкращою практикою, однак,
+          є запис усіх тегів у нижньому регістрі для забезпечення узгодженості,
+          зручності читання та інших причин.
+        </p>
+      </section>
 
-        <input type="radio" name="slider" id="slide1" checked>
-        <input type="radio" name="slider" id="slide2">
+      <hr />
 
-        <div class="controls">
-            <label for="slide1" class="arrow left"></label>
-            <label for="slide2" class="arrow right"></label>
-        </div>
+      <section id="Structure">
+        <h2 style="color: rgb(87, 148, 189)">Структура HTML-елементів</h2>
+        <p>Давайте розглянемо елемент "параграф" трохи докладніше:</p>
+        <img src="https://raw.githubusercontent.com/Rademt/Images/main/image1.png" alt="paragraph" /><br />
+        <p>Основними частинами елемента є:</p>
+        <ol>
+          <li>
+            <b>Відкриваючий тег</b> – складається з назви (позначення) елемента
+            (у нашому випадку p), поміщеного всередині кутових дужок. Цей тег є
+            ознакою початку елемента, з цього моменту тег починає впливати на
+            наступний після нього вміст.
+          </li>
+          <li>
+            <strong>Закриваючий тег</strong> – виглядає як і відкриваючий, але
+            містить слеш (/) перед назвою тегу. Він є ознакою кінця елемента.
+            Втрата закриваючих тегів – типова помилка новачків, яка може
+            призвести до невизначених результатів – у кращому випадку все
+            спрацює правильно, в інших сторінка може зовсім не промальовуватися
+            або промальовуватися не як очікувалося.
+          </li>
+          <li>
+            <strong>Вміст</strong> – у нашому випадку вмістом є простий текст.
+          </li>
+        </ol>
+        <p>
+          <strong>Елемент</strong> – відкриваючий тег, вміст, закриваючий тег.
+        </p>
 
-        <div class="gallery-viewport">
-            <div class="gallery-track">
-                
-                <div class="slide">
-                    <div class="recipe-card">
-                        <div class="photo-box">
-                            <img src="img.meat1.jpg" alt="Запечене філе стегна">
-                            <div class="description">
-                                <h3>Запечене філе стегна</h3>
-                                    <p>600 г філе стегна «Супер Філео»
-50 мл оливкової олії
-100 мл соєвого соусу
-2 зубчики часнику
-1-2 ч.л.паприки
-чорний перець
-2 гілочки свіжого чебрецю
-</p>
-                            </div>
-                            <a href="#modal1" class="open-modal"></a>
-                        </div>
-                    </div>
-                    <div class="recipe-card">
-                        <div class="photo-box">
-                            <img src="img.meat2.jpg" alt="Голубці по закарпатськи">
-                            <div class="description">
-                                <h3>Голубці по закарпатськи</h3>
-                                <p>1 невелика головка капусти
-1 цибуля
-1 морква
-1 томат
-чорний мелений перець до смаку
-250 г рису
-400 г свинячого фаршу
-2 ст. л. томатної пасти
-300 мл води
-</p>
-                            </div>
-                            <a href="#modal2" class="open-modal"></a>
-                        </div>
-                    </div>
-                    <div class="recipe-card">
-                        <div class="photo-box">
-                            <img src="img.meat3.jpg" alt="Деруни по-селянськи">
-                            <div class="description">
-                                <h3>Деруни по-селянськи</h3>
-                                <p>К5 картоплин
-1 яйце
-1 ст. л. борошна
-1 ст. л. сметани (для картопляної маси)
-200 г свинячого фаршу
-3 ст. л. олії для смаження
-200 г сметани для подачі
-</p>
-                            </div>
-                            <a href="#modal3" class="open-modal"></a>
-                        </div>
-                    </div>
-                    <div class="recipe-card">
-                        <div class="photo-box">
-                            <img src="img.meat4.jpg" alt="Рублені котлети з курячого філе з сиром">
-                            <div class="description">
-                                <h3>Рублені котлети з курячого філе з сиром</h3>
-                                <p>100 г твердого сиру
-500 г курячого філе
-1 яйце
-150 г панірувальних сухарів
-½ ч. л. паприки
-½ ч. л. коріандру
-сіль та перець до смаку
-3 ст. л. олії
-</p>
-                            </div>
-                            <a href="#modal4" class="open-modal"></a>
-                        </div>
-                    </div>
-                </div>
+        <h3 style="color: rgb(87, 148, 189)">Вкладені елементи</h3>
+        <p>
+          Ви також можете вкладати елементи всередину інших елементів – це
+          називається вкладеністю. Якщо ми хочемо підкреслити, що наш кіт дуже
+          сердитий, ми можемо укласти слово "very" в елемент &lt;strong&gt;,
+          який означає, що це слово вкрай важливо в даному контексті:
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;p&gt;My cat is &lt;strong&gt;very&lt;/strong&gt; grumpy.&lt;/p&gt;
+        </p>
+        <p>
+          Ви повинні переконатися, що елементи вкладені належним чином: у
+          наступному прикладі відкриваємо
+          <span style="background-color: rgb(224, 224, 224)">p</span> елемент
+          першим, потім елемент
+          <span style="background-color: rgb(224, 224, 224)">strong</span>,
+          потім ми закриваємо елемент
+          <span style="background-color: rgb(224, 224, 224)">strong</span>
+          першим, потім
+          <span style="background-color: rgb(224, 224, 224)">p</span>. Нижче
+          наведено приклад неправильного вкладення:
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;p&gt;My cat is &lt;strong&gt;very grumpy.&lt;/p&gt;&lt;/strong&gt;
+        </p>
+        <p>
+          Елементи мають відкриватися та закриватися правильно, таким чином, щоб
+          явно перебувати всередині чи зовні один одного. Якщо вони
+          перекриваються так, як у прикладі вище, ваш браузер спробує «додумати»
+          за вас, що ви мали на увазі, і ви отримаєте непередбачуваний
+          результат. Тож не робіть так!
+        </p>
+        <h3 style="color: rgb(87, 148, 189)">Порожні (void) елементи</h3>
+        <p>
+          Не всі елементи відповідають вищезгаданому шаблону: відкриваючий тег,
+          контент, закриваючий тег. Деякі елементи складаються з одного тегу і
+          зазвичай використовуються для вставки чогось у місце документа, де
+          розміщені. Наприклад, елемент
+          <span style="background-color: rgb(224, 224, 224)">&lt;img&gt;</span>
+          вставляє картинку на сторінку в тому самому місці, де він
+          розташований:
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;img
+          src="https://raw.githubusercontent.com/mdn/beginner-html-site/ghpages/images/firefox-icon.png"
+          /&gt;
+        </p>
+        <p>Це виведе наступне:</p>
+        <img src="https://raw.githubusercontent.com/Rademt/Images/main/image3.png" alt="mozilla" />
 
-                <div class="slide">
-                    <div class="recipe-card">
-                        <div class="photo-box">
-                            <img src="img.meat5.jpg" alt="Просмажка медіум-рер. Стейк">
-                            <div class="description">
-                                <h3>Просмажка медіум-рер. Стейк</h3>
-                                <p>1 стейк томагавк
-сіль до смаку
-оливкова олія або масло</p>
-                            </div>
-                            <a href="#modal5" class="open-modal"></a>
-                        </div>
-                    </div>
-                    <div class="recipe-card">
-                        <div class="photo-box">
-                             <img src="img.meat6.jpg" alt="Булгур з куркою і овочами">
-                             <div class="description"><h3>булгур з куркою і овочами</h3><p>1 паковання філе стегна «Супер Філео»
-50 г гарбуза без шкірки
-50 г цвітної капусти
-200 г булгуру
-сіль та чорний перець</p></div>
-                             <a href="#modal6" class="open-modal"></a>
-                        </div>
-                    </div>
-                    <div class="recipe-card">
-                        <div class="photo-box">
-                             <img src="img.meat7.jpg" alt="Плов у рукаві">
-                             <div class="description"><h3>Плов у рукаві</h3><p>4 курячих стегна
-1 ч. л. солі
-1 ч. л. копченої паприки
-0,5 ч. л. чорного перцю
-1 ч. л. куркуми
-2 ст. л. олії
-</p></div>
-                             <a href="#modal7" class="open-modal"></a>
-                        </div>
-                    </div>
-                    <div class="recipe-card">
-                        <div class="photo-box">
-                             <img src="img.meat8.jpg" alt="Плов у духовці">
-                             <div class="description"><h3>Плов у духовці</h3><p>700 г яловичина чи іншого м'яса
-400 г рису басматі
-1 л води
-2 морквини
-1 ріпчаста цибулина
-2 головки часнику
-200 г кураги
-2 перці чилі
-150 мл соняшникової олії
-</p></div>
-                             <a href="#modal8" class="open-modal"></a>
-                        </div>
-                    </div>
-                </div>
+        <h3 style="color: rgb(87, 148, 189)">Примітка</h3>
+        <p>
+          У HTML немає вимоги додавати
+          <span style="background-color: rgb(224, 224, 224)">/</span> у кінці
+          тегу пустого елемента, наприклад:
+          <span style="background-color: rgb(224, 224, 224)"
+            >&lt;img src="images/cat.jpg" alt="cat" /&gt;</span
+          >. Однак це також дійсний синтаксис, і можна зробити це, щоб HTML був
+          валідним у XML.
+        </p>
+      </section>
 
-            </div>
-        </div>
-    </div>
+      <hr />
 
-    <div id="modal1" class="modal-overlay">
-        <div class="modal-content">
-            <a href="#" class="close-btn">&times;</a>
-            <img src="img.meat1.jpg" alt="Велике фото">
-        </div>
-    </div>
-    
-    <div id="modal2" class="modal-overlay">
-        <div class="modal-content">
-            <a href="#" class="close-btn">&times;</a>
-            <img src="img.meat2.jpg" alt="Велике фото">
-        </div>
-    </div>
+      <section id="Attributes">
+        <h2 style="color: rgb(87, 148, 189)">Атрибути</h2>
+        <p>У елементів можуть бути атрибути, які виглядають так:</p>
+        <img src="https://raw.githubusercontent.com/Rademt/Images/main/image2.png" alt="Приклад зображення" />
+        <p>
+          Атрибути містять додаткову інформацію про елемент, яка не
+          відображатиметься у вмісті. В даному випадку атрибут
+          <span style="background-color: rgb(224, 224, 224)">class</span>
+          дозволяє дати елементу ідентифікаційне ім'я, яке надалі може бути
+          використане для звернення до елемента з метою додати стилеве
+          оформлення.
+        </p>
+        <p><i>Атрибут повинен мати:</i></p>
+        <ul>
+          <li>
+            Пробіл між атрибутом та ім'ям елемента (або попереднім атрибутом,
+            якщо елемент уже має один або кілька атрибутів).
+          </li>
+          <li>Ім'я атрибута та наступний за ним знак рівності.</li>
+          <li>
+            Значення атрибута у подвійних
+            <span style="background-color: rgb(224, 224, 224)">""</span> або
+            одинарних
+            <span style="background-color: rgb(224, 224, 224)">''</span> лапках.
+          </li>
+        </ul>
 
-    <div id="modal3" class="modal-overlay">
-        <div class="modal-content">
-            <a href="#" class="close-btn">&times;</a>
-            <img src="img.meat3.jpg" alt="Велике фото">
-        </div>
-    </div>
+        <p><em>Наприклад</em> атрибути тегу &lt;a&gt;</p>
+        <p style="background-color: rgb(224, 224, 224)">href</p>
+        <p>
+          У значенні цього атрибута прописується веб-адреса, на яку має
+          вказувати посилання, куди браузер переходить, під час кликання по ній.
+          Наприклад,
+          <span style="background-color: rgb(224, 224, 224)"
+            >href="https://www.mozilla.org/"</span
+          >.
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">title</p>
+        <p>
+          Атрибут
+          <span style="background-color: rgb(224, 224, 224)">title</span>
+          містить текст, що надає інформацію щодо елемента. Ця інформація може,
+          але не обов'язково, показуватися користувачеві у вигляді підказки.
+          Наприклад, title="The Mozilla homepage" – з'явиться у вигляді
+          підказки, коли ви наведете курсор на посилання.
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">target</p>
+        <p>
+          Атрибут
+          <span style="background-color: rgb(224, 224, 224)">target</span>
+          визначає контекст перегляду, який використовуватиметься для
+          відображення посилання. Наприклад,
+          <span style="background-color: rgb(224, 224, 224)"
+            >target="_blank"</span
+          >
+          відобразить посилання на новій вкладці. Якщо потрібно відобразити
+          посилання на поточній вкладці, просто опустіть цей атрибут.
+        </p>
 
-    <div id="modal4" class="modal-overlay">
-        <div class="modal-content">
-            <a href="#" class="close-btn">&times;</a>
-            <img src="img.meat4.jpg" alt="Велике фото">
-        </div>
-    </div>
+        <h3 style="color: rgb(87, 148, 189)">Бульові атрибути</h3>
+        <p>
+          Іноді ви бачитимете атрибути, написані без значення — це цілком
+          припустимо. Такі атрибути називаються булеві, і вони можуть мати
+          тільки одне значення, яке збігається з його ім'ям. Як приклад візьмемо
+          атрибут disabled, який можна призначити для формування елементів
+          введення, якщо ви хочете, щоб вони були відключені (неактивні), тому
+          користувач не може вводити будь-які дані в них.
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;input type="text" disabled="disabled"&gt;
+        </p>
+        <p>
+          Для стислості цілком допустимо записувати їх в так(для розуміння
+          наведено не деактивований елемент input, щоб дати більше розуміння
+          того, що відбувається):
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;!-- using the disabled attribute prevents the end user from
+          entering text into the input box --&gt;<br /><br />
+          &lt;input type="text" disabled /&gt; <br /><br />
+          &lt;!-- text input is allowed, as it doesn't contain the disabled
+          attribute --&gt;<br /><br />
+          &lt;input type="text" /&gt;
+        </p>
+        <h3 style="color: rgb(87, 148, 189)">
+          Опускання лапок навколо значень атрибутів
+        </h3>
+        <p>
+          Якщо ви подивитесь на код багатьох інших сайтів, ви можете натрапити
+          на низку дивних стилів розмітки, зокрема значення атрибутів без лапок.
+          Це дозволено за певних обставин, але також може порушити вашу розмітку
+          за інших обставин. Наприклад, якщо ми переглянемо наш попередній
+          приклад посилання, ми могли б написати базову версію лише з атрибутом
+          <span style="background-color: rgb(224, 224, 224)">href</span>, як це:
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;a href=https://www.mozilla.org/&gt;favorite
+          website&lt;/a&gt;Копіювати в буфер обміну
+        </p>
+        <p>
+          Однак, як тільки ми додаємо атрибут
+          <span style="background-color: rgb(224, 224, 224)">title</span> таким
+          чином, виникають проблеми:
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;a href=https://www.mozilla.org/ title=<span
+            style="background-color: yellow"
+          >
+            The Mozilla homepage</span
+          >&gt;favorite website&lt;/a&gt;
+        </p>
+        <p>
+          Браузер неправильно інтерпретує розмітку, сприймаючи атрибут title за
+          три атрибути: атрибут
+          <span style="background-color: rgb(224, 224, 224)">title</span> зі
+          значенням
+          <span style="background-color: rgb(224, 224, 224)">The</span> та два
+          логічні атрибути,
+          <span style="background-color: rgb(224, 224, 224)">Mozilla</span> та
+          <span style="background-color: rgb(224, 224, 224)">homepage</span>. Це
+          призведе до помилок або неочікуваної поведінки.
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;a href=https://www.mozilla.org/ title=The Mozilla
+          homepage>favorite website&lt;/a&gt;
+        </p>
+        <p>
+          <strong>Порада</strong> завжди використовуйте лапки в атрибутах – це
+          дозволить уникнути подібних проблем, і, отже, код буде більш
+          читабельним.
+        </p>
+      </section>
 
-    <div id="modal5" class="modal-overlay">
-        <div class="modal-content">
-            <a href="#" class="close-btn">&times;</a>
-            <img src="img.meat5.jpg" alt="Велике фото">
-        </div>
-    </div>
+      <section id="Structure-of-document">
+        <h2 style="color: rgb(87, 148, 189)">Структура HTML документа</h2>
+        <p>
+          Давайте подивимося, як елементи об’єднуються під час створення HTML
+          сторінки:
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          <code>
+            &lt;!DOCTYPE html&gt; <br /><br />
+            &lt;html lang=&quot;en-US&quot;&gt; <br /><br />
+            &lt;head&gt; <br /><br />
+            &lt;meta charset=&quot;utf-8&quot; /&gt; <br /><br />
+            &lt;title&gt;My test page&lt;/title&gt; <br /><br />
+            &lt;/head&gt; <br /><br />
+            &lt;body&gt; <br /><br />
+            &lt;p&gt;This is my page&lt;/p&gt; <br /><br />
+            &lt;/body&gt; <br /><br />
+            &lt;/html&gt;
+          </code>
+        </p>
+        <p>Розглянемо детальніше елементи сторінки:</p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;!DOCTYPE html&gt;
+        </p>
+        <p>
+          Оголошення типу документа. Дуже давно, на початку розвитку HTML, тип
+          документу використовувався як посилання на набір правил, яким
+          HTML-сторінка мала слідувати, щоб вона вважалася правильною, що може
+          означати автоматичну перевірку помилок та інші корисні речі.
+          Оголошення типу документа виглядало приблизно так:
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;!DOCTYPE html PUBLIC &quot;-//W3C//DTD XHTML 1.0
+          Transitional//EN&quot; <br />
+          &quot;http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd&quot;&gt;
+        </p>
+        <p>
+          Останнім часом тип документа є історичним артефактом, який необхідно
+          включити, щоб решта працювала правильно.
+          <span style="background-color: rgb(224, 224, 224)"
+            >&lt;!DOCTYPE html&gt;</span
+          >
+          — це найкоротший рядок символів, який вважається допустимим типом
+          документа. Це все, що вам потрібно знати!
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;html&gt;&lt;/html&gt;
+        </p>
+        <p>
+          Елемент
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/html"
+            >&lt;html&gt;</a
+          >
+          містить весь вміст на всій сторінці, і іноді його називають
+          &quot;кореневий елемент&quot;.
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;head&gt;&lt;/head&gt;
+        </p>
+        <p>
+          Елемент
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/head"
+            >&lt;head&gt;</a
+          >
+          виступає як контейнер для елементів, що визначають метаінформацію
+          документа для роботів, браузерів і пошукових систем. Цей вміст
+          <strong>не відображається</strong> користувачу, та включає такі речі,
+          як ключові слова та опис сторінки, які ви хотіли б показувати в
+          пошукових запитах, CSS для стилізування контенту, оголошення
+          підтримуваного набору символів та багато іншого.
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;meta charset=&quot;utf-8&quot;&gt;
+        </p>
+        <p>
+          Цей елемент встановлює символьне кодування для вашого документа
+          <strong>utf-8,</strong>, який включає більшість символів з усіх
+          відомих людству мов. По суті тепер сторінка зможе відобразити будь-
+          який текстовий контент, який ви зможете в неї вкласти. Немає причин не
+          встановлювати це кодування, це також дозволить уникнути деяких проблем
+          пізніше.
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;title&gt;&lt;/title&gt;
+        </p>
+        <p>
+          Елемент <a></a>&lt;title&gt; встановлює заголовок сторінки, який
+          з&#39;являється у вкладці браузера, що Елемент
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/title"
+            >&lt;title&gt;</a
+          >
+          встановлює заголовок сторінки, який з&#39;являється у вкладці
+          браузера, що завантажує цю сторінку, також цей заголовок
+          використовується при описі сторінки, коли сторінка зберігається в
+          закладках або вибраному.
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;body&gt;&lt;/body&gt;:
+        </p>
+        <p>
+          Елемент <a></a>&lt;body&gt; містить весь контент, який будуть бачити
+          відвідувачі сторінки: текст, зображення, Елемент
+          <a
+            href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/body"
+            >&lt;body&gt;</a
+          >
+          містить весь контент, який будуть бачити відвідувачі сторінки: текст,
+          зображення, відео, ігри, аудіо, інше.
+        </p>
+        <h3 style="color: rgb(87, 148, 189)">Пробіли в HTML</h3>
+        <p>
+          У наведених вище прикладах ви могли помітити, що код містить багато
+          пробілів. Це необов&#39;язково. Ці два фрагменти коду еквівалентні:
+        </p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;p&gt;Cats are silly.&lt;/p&gt;<br /><br />
 
-    <div id="modal6" class="modal-overlay">
-        <div class="modal-content">
-            <a href="#" class="close-btn">&times;</a>
-            <img src="img.meat6.jpg" alt="Велике фото">
-        </div>
-    </div>
+          &lt;p&gt;Cats are<br />
+          silly.&lt;/p&gt;
+        </p>
+        <p>
+          Незалежно від того, скільки пробілів ви використовуєте у вмісті
+          елемента HTML (який може включати один або кілька символів пробілу, а
+          також розриви рядків), аналізатор HTML скорочує кожну послідовність
+          пробілів до одного пробілу під час відтворення коду. То навіщо
+          використовувати так багато пробілів? Відповідь - читабельність.
+        </p>
+        <p>
+          Зрозуміти, що відбувається у вашому коді, буде легше, якщо він добре
+          відформатований. У нашому HTML ми маємо кожен вкладений елемент із
+          відступом на два пробіли більше, ніж той, у якому він знаходиться. Ви
+          вибираєте стиль форматування (наприклад, скільки пробілів для кожного
+          рівня відступу), але вам слід розглянути його форматування.
+        </p>
+      </section>
 
-    <div id="modal7" class="modal-overlay">
-        <div class="modal-content">
-            <a href="#" class="close-btn">&times;</a>
-            <img src="img.meat7.jpg" alt="Велике фото">
-        </div>
-    </div>
+      <section id="Special-characters">
+        <h2 style="color: rgb(87, 148, 189)">
+          Спеціальні символи HTML (Entity)
+        </h2>
+        <p>
+          У HTML символи
+          <span style="background-color: rgb(224, 224, 224)">&lt;</span>,
+          <span style="background-color: rgb(224, 224, 224)">&gt;</span>,
+          <span style="background-color: rgb(224, 224, 224)">&amp;</span> є
+          спеціальними символами. Вони є частинами самого синтаксису HTML. Отже,
+          як включити один із цих спеціальних символів у свій текст? Наприклад,
+          якщо ви хочете використовувати амперсанд або знак менше, і не
+          інтерпретувати його як код.
+        </p>
+        <p>
+          Ми повинні використовувати посилання-немоніки - спеціальні коди, які
+          відображають спецсимволи, і можуть бути використані у необхідних
+          позиціях. Кожне посилання-немоник починається з амперсанда (&amp;) і
+          завершується крапкою з комою (;).
+        </p>
 
-    <div id="modal8" class="modal-overlay">
-        <div class="modal-content">
-            <a href="#" class="close-btn">&times;</a>
-            <img src="img.meat8.jpg" alt="Велике фото">
-        </div>
-    </div>
-    
-    </body>
+        <table style="border: 1px solid black; border-collapse: collapse">
+          <tr>
+            <th style="border: 1px solid black; padding: 3px">
+              Літерний символ
+            </th>
+            <th style="border: 1px solid black; padding: 3px">
+              Символьний еквівалент
+            </th>
+          </tr>
+          <tr style="border: 1px solid black">
+            <td style="border: 1px solid black; padding: 3px">&lt;</td>
+            <td style="border: 1px solid black; padding: 3px">&amp;lt;</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid black; padding: 3px">&gt;</td>
+            <td style="border: 1px solid black; padding: 3px">&amp;gt;</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid black; padding: 3px">“</td>
+            <td style="border: 1px solid black; padding: 3px">&amp;quot;</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid black; padding: 3px">‘</td>
+            <td style="border: 1px solid black; padding: 3px">&amp;apos;</td>
+          </tr>
+          <tr>
+            <td style="border: 1px solid black; padding: 3px">&amp;</td>
+            <td style="border: 1px solid black; padding: 3px">&amp;amp;</td>
+          </tr>
+        </table>
+        <p>У наступному прикладі ви бачите два абзаци:</p>
+        <p style="background-color: rgb(224, 224, 224)">
+          &lt;p&gt;In HTML, you define a paragraph using the &lt;p&gt;
+          element.&lt;/p&gt;<br />
+          &lt;p&gt;In HTML, you define a paragraph using the &amp;lt;p&amp;gt;
+          element.&lt;/p&gt;
+        </p>
+        <p>
+          Нижче ви можете помітити, що перший абзац виводиться неправильно, тому
+          що браузер вважає, що другий елемент
+          <span style="background-color: rgb(224, 224, 224)">&lt;p&gt;</span> є
+          початком нового абзацу! Другий абзац нашого коду виводиться правильно,
+          тому що ми замінили кутові дужки на посилання-немоніки.
+        </p>
+        <img src="https://raw.githubusercontent.com/Rademt/Images/main/image5.png" alt="Приклад зображення" />
+        <h3 style="color: rgb(87, 148, 189)"><em>Примітка:</em></h3>
+        <p>
+          Таблиця всіх доступних у HTML символів-немоніків у Вікіпедії:
+          <a
+            href="https://en.wikipedia.org/wiki/List_of_XML_and_HTML_character_entity_references"
+            >List of XML and HTML character entity references.</a
+          >
+          references.
+        </p>
+      </section>
+    </article>
+    <aside id="HTML-comments">
+      <h3 style="color: rgb(87, 148, 189)">HTML коментарі</h3>
+      <p>
+        HTML, як і в більшості мов програмування, є можливість писати коментарі
+        в коді. Коментарі ігноруються браузером та не видимі користувачеві, їх
+        додають для того, щоб пояснити, як працює написаний код, що роблять
+        окремі його частини і т. д. Така практика корисна, якщо ви повертаєтеся
+        до коду, який давно не бачили або коли хочете передати його комусь
+        іншому.
+      </p>
+      <p>
+        Щоб перетворити частину вмісту HTML-файлу на коментар, потрібно
+        помістити її в спеціальні маркери &lt;!-- і --&gt;, наприклад:
+      </p>
+      <p style="background-color: rgb(224, 224, 224)">
+        &lt;p&gt;I'm not inside a comment&lt;/p&gt; <br />
+        <br />
+        &lt;!-- &lt;p&gt;I am!&lt;/p&gt; --&gt;
+      </p>
+      <p>
+        Як ви побачите нижче, перший параграф буде відображено на екрані, а
+        другий ні.
+      </p>
+      <img src="https://raw.githubusercontent.com/Rademt/Images/main/image4.png" alt="Приклад зображення" />
+    </aside>
+  </body>
 </html>
